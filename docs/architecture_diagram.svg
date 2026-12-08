@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 980" width="1380" height="980" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1380" height="980" rx="12" fill="#F8FAFC"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="1332" height="68" rx="10" fill="#0F172A"/>
+  <text x="48" y="47" fill="#F8FAFC" font-size="21" font-weight="700">VisionInspect AI — End-to-End Architecture (Problem Statement 1 + Problem Statement 2)</text>
+  <text x="48" y="70" fill="#94A3B8" font-size="13">Distinguishing Implemented 2D Presence Verification (PS1) from Proposed Calibrated 3D Location, Orientation &amp; Dimension Metrology (PS2)</text>
+
+  <!-- Legend -->
+  <rect x="960" y="28" width="180" height="22" rx="5" fill="#065F46" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1050" y="43" text-anchor="middle" fill="#ECFDF5" font-size="11.5" font-weight="600">IMPLEMENTED (PS1)</text>
+  <rect x="1154" y="28" width="184" height="22" rx="5" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="1246" y="43" text-anchor="middle" fill="#EFF6FF" font-size="11.5" font-weight="600">PROPOSED ROADMAP (PS2)</text>
+
+  <!-- Row 1: Inputs -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="108" width="490" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <rect x="110" y="108" width="490" height="26" rx="10" fill="#ECFDF5"/>
+    <text x="355" y="126" text-anchor="middle" fill="#065F46" font-size="13" font-weight="700">INPUT A: PHYSICAL CAPTURE [PS1 + PS2]</text>
+    <text x="355" y="152" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">Physical Image (RGB Photo / Stereo Pair / RGB-D Point Cloud)</text>
+    <text x="355" y="174" text-anchor="middle" fill="#475569" font-size="11.5">Camera Intrinsics K, Distortion (k1,k2,p1,p2,k3), Optional Calibration Scale</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="780" y="108" width="490" height="84" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.2"/>
+    <rect x="780" y="108" width="490" height="26" rx="10" fill="#EFF6FF"/>
+    <text x="1025" y="126" text-anchor="middle" fill="#1E40AF" font-size="13" font-weight="700">INPUT B: CAD REFERENCE [PS1 + PS2]</text>
+    <text x="1025" y="152" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="600">2D Render (FG_00) + Stencil Mask + 0000.json  |  3D CAD Mesh / STEP B-Rep</text>
+    <text x="1025" y="174" text-anchor="middle" fill="#475569" font-size="11.5">Nominal Part Datums, Axes, Dimensions (mm) &amp; Engineering GD&amp;T Tolerances</text>
+  </g>
+
+  <!-- Arrows Inputs -> Stage 1 -->
+  <line x1="355" y1="192" x2="520" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1025" y1="192" x2="860" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Camera Calibration & Preprocessing -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="228" width="1000" height="82" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="190" y="228" width="1000" height="26" rx="10" fill="#F0FDFA"/>
+    <text x="690" y="246" text-anchor="middle" fill="#115E59" font-size="13.5" font-weight="700">1. CAMERA CALIBRATION &amp; PREPROCESSING  [PS1 Preprocessing Implemented  |  PS2 Undistortion Proposed]</text>
+    <text x="690" y="272" text-anchor="middle" fill="#1E293B" font-size="12.5">Lens Undistortion (cv2.undistort via K, distCoeffs) → Resolution Normalization → Lighting Norm (Lab-L Retinex)</text>
+    <text x="690" y="294" text-anchor="middle" fill="#475569" font-size="11.5">CLAHE Enhancement → Noise Reduction (Gaussian/Bilateral) → Scharr Gradients &amp; Adaptive Canny Edges</text>
+  </g>
+
+  <line x1="690" y1="310" x2="690" y2="338" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Pose Estimation & Registration -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="340" width="1000" height="88" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+    <rect x="190" y="340" width="1000" height="26" rx="10" fill="#EFF6FF"/>
+    <text x="690" y="358" text-anchor="middle" fill="#1E40AF" font-size="13.5" font-weight="700">2. CAMERA POSE ESTIMATION, IMAGE REGISTRATION &amp; COORDINATE MAPPING  [PS1 2D Affine  |  PS2 6-DoF SE(3)]</text>
+    <text x="690" y="384" text-anchor="middle" fill="#1E293B" font-size="12.5">PS1: Structural-ROI ECC &amp; Edge-Based Affine Alignment with QR Plausibility Gates &amp; Quality Review Flag</text>
+    <text x="690" y="406" text-anchor="middle" fill="#475569" font-size="11.5">PS2: PnP + RANSAC / FoundationPose 6-DoF T_cam←CAD ∈ SE(3) + Edge-ICP Refinement + Ray-Plane / RGB-D Metric Back-Projection</text>
+  </g>
+
+  <line x1="690" y1="428" x2="690" y2="456" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 4: AI Segmentation & Component Association -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="458" width="1000" height="88" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.2"/>
+    <rect x="190" y="458" width="1000" height="26" rx="10" fill="#F5F3FF"/>
+    <text x="690" y="476" text-anchor="middle" fill="#5B21B6" font-size="13.5" font-weight="700">3. AI SEGMENTATION &amp; COMPONENT ASSOCIATION  [PS1 Mask Parser Implemented  |  PS2 Instance Seg Proposed]</text>
+    <text x="690" y="502" text-anchor="middle" fill="#1E293B" font-size="12.5">PS1: Red-Channel Stencil Parsing + 3×3 Erosion Artifact Filter + Individual Binary Masks &amp; Contours</text>
+    <text x="690" y="524" text-anchor="middle" fill="#475569" font-size="11.5">PS2: Mask R-CNN / SAM 2 Instance Segmentation on Real Frame → Hungarian Bipartite Matching (IoU + Centroid Cost) → Sub-Pixel / 3D Centroids</text>
+  </g>
+
+  <!-- Branch Arrows from Stage 3 to 3 Verification Columns -->
+  <line x1="360" y1="546" x2="235" y2="584" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="690" y1="546" x2="690" y2="584" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="1020" y1="546" x2="1145" y2="584" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: Three Parallel Verification Pillars -->
+  <!-- Pillar 1: Presence (PS1 Implemented) -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="586" width="382" height="162" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2.4"/>
+    <rect x="44" y="586" width="382" height="28" rx="10" fill="#059669"/>
+    <text x="235" y="605" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">PRESENCE VERIFICATION [PS1 IMPLEMENTED]</text>
+    <text x="62" y="633" fill="#0F172A" font-size="12.5" font-weight="700">• 9-Cue Hybrid Score + Local Search</text>
+    <text x="62" y="654" fill="#334155" font-size="11.5">  SSIM, Edge Recall, Grad Orient, Hu Contours,</text>
+    <text x="62" y="671" fill="#334155" font-size="11.5">  Template NCC, ORB, Core Texture, Specular</text>
+    <text x="62" y="692" fill="#0F172A" font-size="12.5" font-weight="700">• Missing Parts &amp; Empty-Hole Check</text>
+    <text x="62" y="712" fill="#334155" font-size="11.5">  Verified Physical Ref + Recessed-Hole Penalty</text>
+    <text x="62" y="734" fill="#065F46" font-size="12" font-weight="700">→ PRESENT | ABSENT | REVIEW | NOT_VISIBLE</text>
+  </g>
+
+  <!-- Pillar 2: Location & Orientation (PS2 Proposed) -->
+  <g filter="url(#shadow)">
+    <rect x="464" y="586" width="452" height="162" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="7 3"/>
+    <rect x="464" y="586" width="452" height="28" rx="10" fill="#1D4ED8"/>
+    <text x="690" y="605" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">LOCATION &amp; ORIENTATION [PS2 PROPOSED]</text>
+    <text x="482" y="633" fill="#0F172A" font-size="12.5" font-weight="700">• Position Error (X, Y, Z in mm)</text>
+    <text x="482" y="653" fill="#334155" font-size="11.5">  3D Centroid Displacement Δp = C_phys − C_CAD</text>
+    <text x="482" y="674" fill="#0F172A" font-size="12.5" font-weight="700">• Orientation &amp; Angular Deviation</text>
+    <text x="482" y="694" fill="#334155" font-size="11.5">  PCA / OBB Tilt Δθ_tilt &amp; Hex Symmetry Δφ (mod 60°)</text>
+    <text x="482" y="715" fill="#0F172A" font-size="12.5" font-weight="700">• Neighbour Graph Consistency</text>
+    <text x="482" y="735" fill="#334155" font-size="11.5">  Pairwise Datum Offset ||d_ij^phys − d_ij^CAD|| (mm)</text>
+  </g>
+
+  <!-- Pillar 3: Dimensions & Geometry (PS2 Proposed) -->
+  <g filter="url(#shadow)">
+    <rect x="954" y="586" width="382" height="162" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="7 3"/>
+    <rect x="954" y="586" width="382" height="28" rx="10" fill="#1D4ED8"/>
+    <text x="1145" y="605" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">DIMENSIONS &amp; GEOMETRY [PS2 PROPOSED]</text>
+    <text x="972" y="633" fill="#0F172A" font-size="12.5" font-weight="700">• Calibrated Metric Dimensions (mm)</text>
+    <text x="972" y="653" fill="#334155" font-size="11.5">  Length (L), Width (W), Height (H via RGB-D/Stereo)</text>
+    <text x="972" y="674" fill="#0F172A" font-size="12.5" font-weight="700">• Fastener Diameter &amp; Area</text>
+    <text x="972" y="694" fill="#334155" font-size="11.5">  Ellipse/Circle Fit D_mm, Projected Area A_mm²</text>
+    <text x="972" y="715" fill="#0F172A" font-size="12.5" font-weight="700">• Geometric Shape Deviation</text>
+    <text x="972" y="735" fill="#334155" font-size="11.5">  Chamfer, Hausdorff &amp; Point-to-Mesh Signed Dist</text>
+  </g>
+
+  <!-- Arrows Pillars -> Tolerance Engine -->
+  <line x1="235" y1="748" x2="470" y2="786" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="690" y1="748" x2="690" y2="784" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1145" y1="748" x2="910" y2="786" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 6: Engineering Tolerance Engine -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="786" width="860" height="78" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="260" y="786" width="860" height="26" rx="10" fill="#E2E8F0"/>
+    <text x="690" y="804" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="700">9. ENGINEERING TOLERANCE ENGINE  [PS2 Configurable GD&amp;T Rules + Uncertainty Gate]</text>
+    <text x="690" y="830" text-anchor="middle" fill="#1E293B" font-size="12">Evaluate |Δp| ≤ τ_pos (mm), |Δθ| ≤ τ_ang (deg), |ΔD| ≤ τ_dim (mm), d_chamfer ≤ τ_shape (mm), Presence = PRESENT</text>
+    <text x="690" y="850" text-anchor="middle" fill="#475569" font-size="11.5">Propagation of Calibration &amp; Depth Uncertainty σ_Z → Flag Guardband Cases &amp; Uncalibrated Inputs to REVIEW</text>
+  </g>
+
+  <!-- Arrows Tolerance Engine -> Final Decision Engine -->
+  <line x1="510" y1="864" x2="360" y2="898" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="690" y1="864" x2="690" y2="898" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <line x1="870" y1="864" x2="1020" y2="898" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Row 7: Final Quality Inspection Decision Engine -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="900" width="320" height="58" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+    <text x="360" y="925" text-anchor="middle" fill="#065F46" font-size="16" font-weight="800">PASS</text>
+    <text x="360" y="945" text-anchor="middle" fill="#047857" font-size="11.5">All Visible Parts Present &amp; Within GD&amp;T</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="530" y="900" width="320" height="58" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4"/>
+    <text x="690" y="925" text-anchor="middle" fill="#991B1B" font-size="16" font-weight="800">FAIL</text>
+    <text x="690" y="945" text-anchor="middle" fill="#B91C1C" font-size="11.5">Missing Part or Out-of-Tolerance Error</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="900" width="320" height="58" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4"/>
+    <text x="1020" y="925" text-anchor="middle" fill="#92400E" font-size="16" font-weight="800">REVIEW</text>
+    <text x="1020" y="945" text-anchor="middle" fill="#B45309" font-size="11.5">Occlusion, Guardband or Low Calibration</text>
+  </g>
+</svg>
+

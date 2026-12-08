@@ -1,0 +1,44 @@
+{
+  "Mask_00_00.bmp": [
+    {
+      "NodeId": 0,
+      "Name": "housing_chassis",
+      "StencilValue": 1
+    },
+    {
+      "NodeId": 0,
+      "Name": "inspection_cover_plate",
+      "StencilValue": 2
+    },
+    {
+      "NodeId": 0,
+      "Name": "bolt_m8_top_left",
+      "StencilValue": 3
+    },
+    {
+      "NodeId": 0,
+      "Name": "bolt_m8_top_right",
+      "StencilValue": 4
+    },
+    {
+      "NodeId": 0,
+      "Name": "bolt_m8_bottom_left",
+      "StencilValue": 5
+    },
+    {
+      "NodeId": 0,
+      "Name": "bolt_m8_bottom_right",
+      "StencilValue": 6
+    },
+    {
+      "NodeId": 0,
+      "Name": "internal_bracket_hidden",
+      "StencilValue": 7
+    },
+    {
+      "NodeId": 0,
+      "Name": "rear_stud_edge_artifact",
+      "StencilValue": 8
+    }
+  ]
+}

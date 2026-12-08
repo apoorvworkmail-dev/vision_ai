@@ -1,0 +1,67 @@
+# ==============================================================================
+# VisionInspect AI — Git Ignore Rules
+# Excludes company-owned datasets, derived company inspection outputs/reports,
+# virtual environments, caches, credentials, and temporary artifacts.
+# ==============================================================================
+
+# --- Company-Provided Dataset & Confidentiality Boundaries ---
+dataset/
+final_submission/
+results/*
+!results/.gitkeep
+demo_results/
+
+# --- Generated Reports & Artifacts Referencing Company Data ---
+EVALUATION_REPORT.md
+FINAL_AUDIT_REPORT.md
+SUBMISSION_CHECKLIST.md
+docs/EVALUATION_REPORT.md
+docs/COMPONENT_EXTRACTION_REPORT.md
+docs/DATASET_ANALYSIS.md
+docs/REGISTRATION_QUALITY_REPORT.md
+docs/ground_truth_annotations.json
+docs/IMPLEMENTATION_PLAN.md
+docs/INTERVIEW_PREPARATION.md
+
+# --- Python Virtual Environments & Clean Repro Environments ---
+.venv/
+venv/
+env/
+ENV/
+repro_clean/
+build/
+dist/
+*.egg-info/
+
+# --- Python Bytecode & Tool Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Credentials, Keys & Local Secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+*secrets*.toml
+.streamlit/secrets.toml
+
+# --- OS, IDE & Temporary Artifacts ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+.vscode/
+.idea/
